@@ -77,19 +77,17 @@ function App() {
   const incidentCount = days.filter((day) => day.status === INCIDENT_STATUS).length;
 
   function toggleStatus(dayIndex) {
-    if (dayIndex !== days.length - 1) {
-      return;
-    }
-
     setDays((currentDays) =>
       currentDays.map((day, index) => {
         if (index !== dayIndex) return day;
 
         const nextStatus = day.status === SAFE_STATUS ? INCIDENT_STATUS : SAFE_STATUS;
+
         if (nextStatus === INCIDENT_STATUS) {
           setAlertMessage(`Dia ${day.day} estourei!`);
           setAlertOpen(true);
-          window.setTimeout(() => {
+          window.clearTimeout(window.alertTimeout);
+          window.alertTimeout = window.setTimeout(() => {
             setAlertOpen(false);
           }, 2200);
         }
@@ -123,7 +121,7 @@ function App() {
               key={day.day}
               className={`calendar-day ${day.status === INCIDENT_STATUS ? 'danger' : 'safe'} ${index === currentDayIndex ? 'current' : ''}`}
               onClick={() => toggleStatus(index)}
-              disabled={index !== days.length - 1}
+
               type="button"
             >
               <div className="day-number">{day.day}</div>
