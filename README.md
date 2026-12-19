@@ -1,17 +1,26 @@
 # Mais Um Dia Sem Acidentes
 
-Este projeto tem como objetivo promover a segurança e prevenir acidentes no dia a dia.
+Aplicação web para acompanhar dias seguros, registrar ocorrências e compartilhar dicas de prevenção. A interface usa React e Vite; a API usa Node.js e Express.
 
-## Objetivo
+## Executar localmente
 
-Criar uma solução simples e objetiva para incentivar boas práticas de segurança.
+Requer Node.js e npm.
 
-## Como usar
+```bash
+npm install
+npm run dev
+```
 
-1. Clone este repositório.
-2. Acesse a pasta do projeto.
-3. Execute os comandos necessários conforme a documentação do projeto.
+O frontend abre em `http://localhost:5173` e encaminha as chamadas `/api` para o servidor local.
 
-## Contribuição
+Para validar a versão de produção:
 
-Contribuições são bem-vindas. Sinta-se à vontade para abrir issues ou enviar pull requests.
+```bash
+npm run build
+```
+
+## Publicar na Vercel
+
+Importe o repositório na Vercel e mantenha o `vercel.json` da raiz para publicar o frontend e os endpoints da API. O projeto não requer variáveis de ambiente para a configuração inicial.
+
+As marcações do calendário são salvas no armazenamento local do navegador.

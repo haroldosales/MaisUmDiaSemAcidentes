@@ -14,9 +14,9 @@ app.get('/api/health', (_req, res) => {
 app.get('/api/tips', (_req, res) => {
   res.json({
     tips: [
-      'Use equipamento para agredir adequado.',
-      'Faça pausas e mantenha a atenção no ambiente sempre sem sangue.',
-      'Nuncar reporte riscos imediatamente, limpe e organize o local de trabalho.',
+      'Use os equipamentos de proteção adequados à atividade e confira se estão em boas condições.',
+      'Mantenha as áreas de circulação limpas e organizadas; sinalize qualquer risco.',
+      'Siga os procedimentos de segurança e comunique condições inseguras à liderança.',
     ]
   });
 });
